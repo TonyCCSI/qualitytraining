@@ -1,0 +1,1266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CCSI QMS & ISO 13485 Training</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            overflow: hidden;
+        }
+
+        .presentation-container {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .slide {
+            width: 90%;
+            max-width: 1000px;
+            height: 80vh;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            padding: 40px;
+            display: none;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .slide.active {
+            display: block;
+            animation: slideIn 0.5s ease-in-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .slide-header {
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+
+        .slide-title {
+            font-size: 2.5em;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .slide-subtitle {
+            font-size: 1.2em;
+            color: #666;
+        }
+
+        .content {
+            line-height: 1.6;
+            font-size: 1.1em;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .process-flow {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .process-box {
+            background: #f8f9fa;
+            border: 2px solid #667eea;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 10px;
+            text-align: center;
+            flex: 1;
+            min-width: 150px;
+            transition: transform 0.3s;
+        }
+
+        .process-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .arrow {
+            font-size: 2em;
+            color: #667eea;
+            margin: 0 10px;
+        }
+
+        .quiz-container {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 30px;
+            margin: 20px 0;
+        }
+
+        .quiz-question {
+            font-size: 1.3em;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .quiz-options {
+            display: grid;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .quiz-option {
+            background: white;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            padding: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .quiz-option:hover {
+            border-color: #667eea;
+            background: #f0f4ff;
+        }
+
+        .quiz-option.selected {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+
+        .quiz-option.correct {
+            background: #28a745;
+            color: white;
+            border-color: #28a745;
+        }
+
+        .quiz-option.incorrect {
+            background: #dc3545;
+            color: white;
+            border-color: #dc3545;
+        }
+
+        .quiz-feedback {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            display: none;
+        }
+
+        .quiz-feedback.correct {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .quiz-feedback.incorrect {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .controls {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: all 0.3s;
+        }
+
+        .btn:hover {
+            background: #5a67d8;
+            transform: translateY(-2px);
+        }
+
+        .btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .slide-counter {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            background: rgba(255,255,255,0.9);
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        .org-chart {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 20px 0;
+        }
+
+        .org-level {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 10px 0;
+            flex-wrap: wrap;
+        }
+
+        .org-box {
+            background: #667eea;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 8px;
+            margin: 5px 10px;
+            text-align: center;
+            min-width: 120px;
+            font-size: 0.9em;
+        }
+
+        .org-connector {
+            width: 2px;
+            height: 30px;
+            background: #667eea;
+            margin: 0 auto;
+        }
+
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin: 20px 0;
+        }
+
+        .column {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .column h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+
+        ul {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        .emphasis {
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        .logo-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 30px;
+        }
+
+        .company-logo {
+            font-size: 2em;
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        .iso-badge {
+            background: #28a745;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation-container">
+        
+        <!-- Slide 1: Title Slide -->
+        <div class="slide active">
+            <div class="logo-header">
+                <div class="company-logo">OBIX Perinatal Data System</div>
+                <div class="iso-badge">ISO 13485:2016</div>
+            </div>
+            <div style="text-align: center; margin-top: 100px;">
+                <h1 style="font-size: 3.5em; color: #667eea; margin-bottom: 20px;">Quality Management System</h1>
+                <h2 style="font-size: 2em; color: #764ba2; margin-bottom: 30px;">Annual Training</h2>
+                <div class="highlight-box" style="max-width: 600px; margin: 50px auto;">
+                    <h3 style="margin-bottom: 15px;">Training Objectives</h3>
+                    <p>Understanding our QMS framework, ISO 13485 requirements, and our commitment to delivering quality perinatal care solutions</p>
+                </div>
+                <p style="margin-top: 50px; font-size: 1.2em; color: #666;">Clinical Computer Systems, Inc. - A Harris Healthcare Company</p>
+            </div>
+        </div>
+
+        <!-- Slide 2: Company Overview -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2 class="slide-title">About CCSI</h2>
+                <p class="slide-subtitle">Who We Are and What We Do</p>
+            </div>
+            <div class="content">
+                <div class="two-column">
+                    <div class="column">
+                        <h3>Our Mission</h3>
+                        <p>CCSI is a manufacturer of the <span class="emphasis">OBIX Perinatal Data System</span>, medical device software that provides comprehensive computerized tools to assist clinicians in perinatal care.</p>
+                        <h3 style="margin-top: 20px;">Our Products</h3>
+                        <ul>
+                            <li>Data management systems for perinatal information</li>
+                            <li>Display and archive patient data throughout labor cycle</li>
+                            <li>Support for both inpatient and outpatient settings</li>
+                            <li>Distribution of related labor and delivery products</li>
+                        </ul>
+                    </div>
+                    <div class="column">
+                        <h3>Quality Commitment</h3>
+                        <div class="highlight-box">
+                            <p><strong>Quality Policy:</strong> CCSI strives to meet customers' needs by operating within regulatory requirements, and to meet a foundational principle in the Total Product Life Cycle (TPLC) approach to safe and secure medical devices, including a proactive cybersecurity approach, to deliver quality products in a consistent way.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: Organizational Structure -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2 class="slide-title">Executive Leadership Team</h2>
+                <p class="slide-subtitle">Quality Management System Organization</p>
+            </div>
+            <div class="content">
+                <div class="org-chart">
+                    <div class="org-level">
+                        <div class="org-box" style="background: #28a745;">Harris Healthcare</div>
+                    </div>
+                    <div class="org-connector"></div>
+                    <div class="org-level">
+                        <div class="org-box">Security Officer</div>
+                        <div class="org-box" style="background: #dc3545;">Management Representative</div>
+                    </div>
+                    <div class="org-connector"></div>
+                    <div class="org-level">
+                        <div class="org-box" style="background: #fd7e14;">Executive VP</div>
+                        <div class="org-box" style="background: #fd7e14;">Senior VP</div>
+                    </div>
+                    <div class="org-connector"></div>
+                    <div class="org-level">
+                        <div class="org-box">VP Professional Services</div>
+                        <div class="org-box">VP Sales & Marketing</div>
+                        <div class="org-box">VP Research & Development</div>
+                        <div class="org-box">VP Support Services</div>
+                    </div>
+                    <div class="org-connector"></div>
+                    <div class="org-level">
+                        <div class="org-box" style="background: #6f42c1;">Deputy Management Representative</div>
+                    </div>
+                </div>
+                <div class="highlight-box" style="margin-top: 30px;">
+                    <p><strong>Key Roles:</strong> VP, Compliance Harris Healthcare serves as Management Representative and PRRC (Person Responsible for Regulatory Compliance). Director of Quality Assurance serves as Deputy Management Representative and PRRC.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4: Quiz 1 -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2 class="slide-title">Knowledge Check 1</h2>
+                <p class="slide-subtitle">Company & Leadership Understanding</p>
+            </div>
+            <div class="quiz-container">
+                <div class="quiz-question">What is CCSI's primary product?</div>
+                <div class="quiz-options">
+                    <div class="quiz-option" data-answer="correct">OBIX Perinatal Data System - medical device software for perinatal care</div>
+                    <div class="quiz-option" data-answer="incorrect">General hospital management software</div>
+                    <div class="quiz-option" data-answer="incorrect">Medical device hardware for operating rooms</div>
+                    <div class="quiz-option" data-answer="incorrect">Pharmaceutical products for maternal health</div>
+                </div>
+                <button class="btn" onclick="checkQuiz(this, 'CCSI develops medical device software specifically designed to assist clinicians in providing perinatal care to mothers and infants in both inpatient and outpatient settings.')">Check Answer</button>
+                <div class="quiz-feedback"></div>
+            </div>
+        </div>
+
+        <!-- Slide 5: ISO 13485 Overview -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2 class="slide-title">ISO 13485:2016</h2>
+                <p class="slide-subtitle">Medical Device Quality Management Standard</p>
+            </div>
+            <div class="content">
+                <div class="highlight-box">
+                    <h3>What is ISO 13485?</h3>
+                    <p>ISO 13485 specifies requirements for a quality management system for medical device organizations. It ensures consistent design, development, production, and delivery of medical devices that are safe and effective.</p>
+                </div>
+                <div class="two-column">
+                    <div class="column">
+                        <h3>Key Benefits</h3>
+                        <ul>
+                            <li>Regulatory compliance globally</li>
+                            <li>Risk-based approach to quality</li>
+                            <li>Consistent product quality</li>
+                            <li>Customer satisfaction</li>
+                            <li>Continual improvement</li>
+                        </ul>
+                    </div>
+                    <div class="column">
+                        <h3>CCSI Applications</h3>
+                        <p>Our QMS excludes certain requirements that don't apply to software medical devices:</p>
+                        <ul>
+                            <li>Work Environment (6.4.1)</li>
+                            <li>Contamination control (6.4.2)</li>
+                            <li>Cleanliness of product (7.5.2)</li>
+                            <li>Sterile medical device requirements</li>
+                            <li>Implantable medical device requirements</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 6: QMS Framework -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2 class="slide-title">Our QMS Framework</h2>
+                <p class="slide-subtitle">Process-Based Approach</p>
+            </div>
+            <div class="content">
+                <div style="text-align: center; margin: 30px 0;">
+                    <div style="width: 200px; height: 200px; border-radius: 50%; background: #667eea; color: white; display: flex; align-items: center; justify-content: center; margin: 0 auto; font-size: 1.2em; font-weight: bold;">MANAGEMENT<br>REVIEW</div>
+                    <div style="display: flex; justify-content: space-between; margin-top: 50px;">
+                        <div style="width: 150px; height: 150px; border-radius: 50%; background: #28a745; color: white; display: flex; align-items: center; justify-content: center; font-weight: bold;">CAPA</div>
+                        <div style="width: 150px; height: 150px; border-radius: 50%; background: #fd7e14; color: white; display: flex; align-items: center; justify-content: center; font-weight: bold;">INTERNAL<br>AUDITING</div>
+                    </div>
+                </div>
+                <div class="highlight-box">
+                    <p><strong>Foundation Elements:</strong> Management Review, Internal Auditing, and CAPA provide the feedback mechanism necessary for control and continued effectiveness of our QMS.</p>
+                </div>
+                <div class="process-flow" style="margin-top: 30px;">
+                    <div class="process-box">Documentation<br>Requirements</div>
+                    <span class="arrow">→</span>
+                    <div class="process-box">Management<br>Responsibility</div>
+                    <span class="arrow">→</span>
+                    <div class="process-box">Resource<br>Management</div>
+                    <span class="arrow">→</span>
+                    <div class="process-box">Product<br>Realization</div>
+                    <span class="arrow">→</span>
+                    <div class="process-box">Measurement &<br>Improvement</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 7: Design Controls -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2 class="slide-title">Design & Development Controls</h2>
+                <p class="slide-subtitle">Ensuring Product Safety and Effectiveness</p>
+            </div>
+            <div class="content">
+                <div class="process-flow">
+                    <div class="process-box">Design<br>Planning</div>
+                    <span class="arrow">→</span>
+                    <div class="process-box">Design<br>Inputs</div>
+                    <span class="arrow">→</span>
+                    <div class="process-box">Design<br>Outputs</div>
+                    <span class="arrow">→</span>
+                    <div class="process-box">Design<br>Review</div>
+                </div>
+                <div class="process-flow">
+                    <div class="process-box">Design<br>Verification</div>
+                    <span class="arrow">→</span>
+                    <div class="process-box">Design<br>Validation</div>
+                    <span class="arrow">→</span>
+                    <div class="process-box">Design<br>Transfer</div>
+                    <span class="arrow">→</span>
+                    <div class="process-box">Design<br>Changes</div>
+                </div>
+                <div class="two-column" style="margin-top: 30px;">
+                    <div class="column">
+                        <h3>Key Requirements</h3>
+                        <ul>
+                            <li>Software development per IEC 62304</li>
+                            <li>Risk management per ISO 14971</li>
+                            <li>Design History File (DHF) maintenance</li>
+                            <li>Independent design reviews</li>
+                            <li>Traceability from inputs to outputs</li>
+                        </ul>
+                    </div>
+                    <div class="column">
+                        <h3>Our Approach</h3>
+                        <ul>
+                            <li>Systematic design process</li>
+                            <li>Customer requirement validation</li>
+                            <li>Clinical evaluation as appropriate</li>
+                            <li>Configuration management</li>
+                            <li>Change control procedures</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 8: Quiz 2 -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2 class="slide-title">Knowledge Check 2</h2>
+                <p class="slide-subtitle">Design Controls Understanding</p>
+            </div>
+            <div class="quiz-container">
+                <div class="quiz-question">Which standard guides CCSI's software development activities?</div>
+                <div class="quiz-options">
+                    <div class="quiz-option" data-answer="incorrect">ISO 9001</div>
+                    <div class="quiz-option" data-answer="correct">IEC 62304 - Medical device software life cycle processes</div>
+                    <div class="quiz-option" data-answer="incorrect">ISO 27001</div>
+                    <div class="quiz-option" data-answer="incorrect">FDA 21 CFR Part 11</div>
+                </div>
+                <button class="btn" onclick="checkQuiz(this, 'IEC 62304 provides the framework for software development life cycle processes for medical device software, ensuring safety and effectiveness.')">Check Answer</button>
+                <div class="quiz-feedback"></div>
+            </div>
+        </div>
+
+        <!-- Slide 9: Risk Management -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2 class="slide-title">Risk Management</h2>
+                <p class="slide-subtitle">ISO 14971 Application</p>
+            </div>
+            <div class="content">
+                <div class="highlight-box">
+                    <h3>Risk-Based Approach</h3>
+                    <p>CCSI applies risk management throughout the product lifecycle to ensure medical device safety and performance while meeting regulatory requirements.</p>
+                </div>
+                <div class="two-column">
+                    <div class="column">
+                        <h3>Risk Management Process</h3>
+                        <ol>
+                            <li>Risk Analysis</li>
+                            <li>Risk Evaluation</li>
+                            <li>Risk Control</li>
+                            <li>Risk Monitoring</li>
+                            <li>Risk Review</li>
+                        </ol>
+                    </div>
+                    <div class="column">
+                        <h3>Applications</h3>
+                        <ul>
+                            <li>Product design and development</li>
+                            <li>Cybersecurity considerations</li>
+                            <li>Post-market surveillance</li>
+                            <li>Supplier evaluation</li>
+                            <li>Process validation</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="highlight-box" style="margin-top: 30px;">
+                    <p><strong>Key Point:</strong> Risk management is not a one-time activity but continues throughout the entire product lifecycle, including post-market activities.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 10: CAPA System -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2 class="slide-title">Corrective and Preventive Action (CAPA)</h2>
+                <p class="slide-subtitle">Systematic Problem Solving</p>
+            </div>
+            <div class="content">
+                <div class="two-column">
+                    <div class="column">
+                        <h3>Corrective Actions</h3>
+                        <p>Actions taken to eliminate the cause of nonconformity to prevent recurrence.</p>
+                        <div class="process-flow" style="flex-direction: column;">
+                            <div class="process-box">Problem Identification</div>
+                            <span class="arrow" style="transform: rotate(90deg);">→</span>
+                            <div class="process-box">Root Cause Analysis</div>
+                            <span class="arrow" style="transform: rotate(90deg);">→</span>
+                            <div class="process-box">Action Implementation</div>
+                            <span class="arrow" style="transform: rotate(90deg);">→</span>
+                            <div class="process-box">Effectiveness Verification</div>
+                        </div>
+                    </div>
+                    <div class="column">
+                        <h3>Preventive Actions</h3>
+                        <p>Actions taken to eliminate causes of potential nonconformities to prevent occurrence.</p>
+                        <ul>
+                            <li>Trend analysis</li>
+                            <li>Process monitoring</li>
+                            <li>Risk assessment</li>
+                            <li>Proactive improvement</li>
+                        </ul>
+                        <div class="highlight-box">
+                            <p><strong>Sources:</strong> Customer complaints, audit findings, internal quality data, supplier issues, risk analysis</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 11: Document Control -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2 class="slide-title">Document Control</h2>
+                <p class="slide-subtitle">Managing Our Quality Documentation</p>
+            </div>
+            <div class="content">
+                <div style="text-align: center; margin: 30px 0;">
+                    <div style="width: 0; height: 0; border-left: 200px solid transparent; border-right: 200px solid transparent; border-bottom: 150px solid #667eea; margin: 0 auto; position: relative;">
+                        <div style="position: absolute; top: 40px; left: -80px; color: white; font-weight: bold; text-align: center;">Quality Manual<br>(Level 1)</div>
+                    </div>
+                    <div style="width: 0; height: 0; border-left: 250px solid transparent; border-right: 250px solid transparent; border-bottom: 150px solid #28a745; margin: -5px auto; position: relative;">
+                        <div style="position: absolute; top: 50px; left: -120px; color: white; font-weight: bold; text-align: center;">Standard Operating<br>Procedures (Level 2)</div>
+                    </div>
+                    <div style="width: 0; height: 0; border-left: 300px solid transparent; border-right: 300px solid transparent; border-bottom: 150px solid #fd7e14; margin: -5px auto; position: relative;">
+                        <div style="position: absolute; top: 50px; left: -140px; color: white; font-weight: bold; text-align: center;">Work Instructions, Templates,<br>Forms (Level 3)</div>
+                    </div>
+                    <div style="width: 0; height: 0; border-left: 350px solid transparent; border-right: 350px solid transparent; border-bottom: 150px solid #6f42c1; margin: -5px auto; position: relative;">
+                        <div style="position: absolute; top: 60px; left: -80px; color: white; font-weight: bold; text-align: center;">Quality Records<br>(Level 4)</div>
+                    </div>
+                </div>
+                <div class="highlight-box">
+                    <p><strong>iPassport System:</strong> CCSI uses iPassport for document control, ensuring proper review, approval, distribution, and change management of all quality documents.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 12: Quiz 3 -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2 class="slide-title">Knowledge Check 3</h2>
+                <p class="slide-subtitle">CAPA and Documentation</p>
+            </div>
+            <div class="quiz-container">
+                <div class="quiz-question">What are the foundation elements of CCSI's QMS that provide feedback for control and effectiveness?</div>
+                <div class="quiz-options">
+                    <div class="quiz-option" data-answer="incorrect">Training, Calibration, and Maintenance</div>
+                    <div class="quiz-option" data-answer="correct">Management Review, Internal Auditing, and CAPA</div>
+                    <div class="quiz-option" data-answer="incorrect">Design Controls, Risk Management, and Validation</div>
+                    <div class="quiz-option" data-answer="incorrect">Customer Service, Marketing, and Sales</div>
+                </div>
+                <button class="btn" onclick="checkQuiz(this, 'These three elements work together to provide the feedback mechanism necessary for control and to achieve continued effectiveness of the QMS.')">Check Answer</button>
+                <div class="quiz-feedback"></div>
+            </div>
+        </div>
+
+        <!-- Slide 13: Customer Focus -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2 class="slide-title">Customer Focus</h2>
+                <p class="slide-subtitle">Meeting Customer Needs and Regulatory Requirements</p>
+            </div>
+            <div class="content">
+                <div class="highlight-box">
+                    <h3>Our Commitment</h3>
+                    <p>The principal objective of our QMS is to focus on the customer and continued effectiveness to meet customer requirements and applicable regulatory requirements.</p>
+                </div>
+                <div class="two-column">
+                    <div class="column">
+                        <h3>Customer Requirements Include:</h3>
+                        <ul>
+                            <li>Product specifications</li>
+                            <li>Interface requirements</li>
+                            <li>Installation needs</li>
+                            <li>Training requirements</li>
+                            <li>Regulatory compliance</li>
+                            <li>Post-delivery support</li>
+                        </ul>
+                    </div>
+                    <div class="column">
+                        <h3>How We Measure Success:</h3>
+                        <ul>
+                            <li>Customer satisfaction surveys</li>
+                            <li>Complaint analysis</li>
+                            <li>Service request trends</li>
+                            <li>Post-market surveillance</li>
+                            <li>Customer feedback loops</li>
+                            <li>Management review data</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="highlight-box" style="margin-top: 30px;">
+                    <p><strong>Remember:</strong> Every employee contributes to customer satisfaction through their role in the QMS, whether direct customer interaction or supporting processes.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 14: Post-Market Surveillance -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2 class="slide-title">Post-Market Surveillance</h2>
+                <p class="slide-subtitle">Monitoring Product Performance</p>
+            </div>
+            <div class="content">
+                <div class="process-flow">
+                    <div class="process-box">Data Collection</div>
+                    <span class="arrow">→</span>
+                    <div class="process-box">Analysis</div>
+                    <span class="arrow">→</span>
+                    <div class="process-box">Risk Assessment</div>
+                    <span class="arrow">→</span>
+                    <div class="process-box">Action</div>
+                </div>
+                <div class="two-column">
+                    <div class="column">
+                        <h3>Data Sources</h3>
+                        <ul>
+                            <li>Customer service requests</li>
+                            <li>Customer complaints</li>
+                            <li>Customer satisfaction surveys</li>
+                            <li>Warranty claims</li>
+                            <li>Return Material Authorizations (RMA)</li>
+                            <li>FDA adverse event databases</li>
+                            <li>Service records</li>
+                        </ul>
+                    </div>
+                    <div class="column">
+                        <h3>Regulatory Reporting</h3>
+                        <ul>
+                            <li><span class="emphasis">Medical Device Reporting (MDR)</span> - 21 CFR Part 803</li>
+                            <li>Advisory notices when required</li>
+                            <li>Field Safety Corrective Actions (FSCA)</li>
+                            <li>International reporting per local requirements</li>
+                        </ul>
+                        <div class="highlight-box">
+                            <p><strong>Timeline:</strong> MDRs must be reported within specified timeframes based on severity</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 15: Internal Audits -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2 class="slide-title">Internal Quality Audits</h2>
+                <p class="slide-subtitle">Systematic QMS Evaluation</p>
+            </div>
+            <div class="content">
+                <div class="highlight-box">
+                    <h3>Audit Objectives</h3>
+                    <p>Determine whether the QMS conforms to planned arrangements, ISO 13485, 21 CFR 820, and CCSI requirements, and is effectively implemented and maintained.</p>
+                </div>
+                <div class="process-flow">
+                    <div class="process-box">Annual Planning</div>
+                    <span class="arrow">→</span>
+                    <div class="process-box">Audit Preparation</div>
+                    <span class="arrow">→</span>
+                    <div class="process-box">Audit Execution</div>
+                    <span class="arrow">→</span>
+                    <div class="process-box">Reporting</div>
+                    <span class="arrow">→</span>
+                    <div class="process-box">Follow-up</div>
+                </div>
+                <div class="two-column">
+                    <div class="column">
+                        <h3>Key Principles</h3>
+                        <ul>
+                            <li>Objectivity and impartiality</li>
+                            <li>Risk-based scheduling</li>
+                            <li>Competent auditors</li>
+                            <li>Independence from audited areas</li>
+                            <li>Evidence-based findings</li>
+                        </ul>
+                    </div>
+                    <div class="column">
+                        <h3>Your Role</h3>
+                        <ul>
+                            <li>Cooperate with auditors</li>
+                            <li>Provide requested records</li>
+                            <li>Answer questions honestly</li>
+                            <li>Implement corrective actions</li>
+                            <li>View audits as improvement opportunities</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 16: Quiz 4 -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2 class="slide-title">Knowledge Check 4</h2>
+                <p class="slide-subtitle">Post-Market and Auditing</p>
+            </div>
+            <div class="quiz-container">
+                <div class="quiz-question">What regulation requires CCSI to report certain medical device-related events to the FDA?</div>
+                <div class="quiz-options">
+                    <div class="quiz-option" data-answer="incorrect">21 CFR Part 820 - Quality System Regulation</div>
+                    <div class="quiz-option" data-answer="correct">21 CFR Part 803 - Medical Device Reporting</div>
+                    <div class="quiz-option" data-answer="incorrect">21 CFR Part 11 - Electronic Records</div>
+                    <div class="quiz-option" data-answer="incorrect">21 CFR Part 606 - Blood and Blood Components</div>
+                </div>
+                <button class="btn" onclick="checkQuiz(this, '21 CFR Part 803 requires manufacturers to report deaths, serious injuries, and malfunctions that could contribute to death or serious injury if they recur.')">Check Answer</button>
+                <div class="quiz-feedback"></div>
+            </div>
+        </div>
+
+        <!-- Slide 17: Training and Competence -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2 class="slide-title">Training and Competence</h2>
+                <p class="slide-subtitle">Ensuring Qualified Personnel</p>
+            </div>
+            <div class="content">
+                <div class="two-column">
+                    <div class="column">
+                        <h3>Training Requirements</h3>
+                        <ul>
+                            <li>QMS awareness for all employees</li>
+                            <li>Job-specific technical training</li>
+                            <li>Regulatory requirements training</li>
+                            <li>Quality policy and objectives</li>
+                            <li>Continuing education</li>
+                        </ul>
+                        <div class="highlight-box">
+                            <p><strong>Competency:</strong> Personnel affecting product quality must be trained to be competent in their assigned work</p>
+                        </div>
+                    </div>
+                    <div class="column">
+                        <h3>Training Effectiveness</h3>
+                        <p>We evaluate training effectiveness through:</p>
+                        <ul>
+                            <li>Performance evaluations</li>
+                            <li>Competency assessments</li>
+                            <li>Review of overall performance</li>
+                            <li>Investigation of QMS failures</li>
+                            <li>Product nonconformity analysis</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="highlight-box" style="margin-top: 30px;">
+                    <p><strong>Your Responsibility:</strong> Stay current with training requirements, actively participate in training sessions, and apply learning to your daily work. Training records are maintained to demonstrate competency.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 18: Supplier Management -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2 class="slide-title">Supplier Management</h2>
+                <p class="slide-subtitle">Ensuring Supply Chain Quality</p>
+            </div>
+            <div class="content">
+                <div class="process-flow">
+                    <div class="process-box">Supplier<br>Evaluation</div>
+                    <span class="arrow">→</span>
+                    <div class="process-box">Approved<br>Supplier List</div>
+                    <span class="arrow">→</span>
+                    <div class="process-box">Purchasing<br>Controls</div>
+                    <span class="arrow">→</span>
+                    <div class="process-box">Incoming<br>Inspection</div>
+                    <span class="arrow">→</span>
+                    <div class="process-box">Performance<br>Monitoring</div>
+                </div>
+                <div class="two-column">
+                    <div class="column">
+                        <h3>Evaluation Criteria</h3>
+                        <ul>
+                            <li>Ability to meet specifications</li>
+                            <li>Quality management system</li>
+                            <li>Performance history</li>
+                            <li>Risk to CCSI's medical device</li>
+                            <li>Regulatory compliance</li>
+                            <li>Financial stability</li>
+                        </ul>
+                    </div>
+                    <div class="column">
+                        <h3>Ongoing Management</h3>
+                        <ul>
+                            <li>Regular performance reviews</li>
+                            <li>Quality agreements</li>
+                            <li>Change notifications</li>
+                            <li>Corrective action follow-up</li>
+                            <li>Re-evaluation scheduling</li>
+                        </ul>
+                        <div class="highlight-box">
+                            <p><strong>Note:</strong> For distributed products, suppliers maintain their own design files</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 19: Nonconforming Product Control -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2 class="slide-title">Nonconforming Product Control</h2>
+                <p class="slide-subtitle">Managing Products That Don't Meet Requirements</p>
+            </div>
+            <div class="content">
+                <div class="highlight-box">
+                    <h3>Definition</h3>
+                    <p>Product that does not conform to product requirements must be identified and controlled to prevent unintended use or delivery.</p>
+                </div>
+                <div class="two-column">
+                    <div class="column">
+                        <h3>Before Delivery</h3>
+                        <ul>
+                            <li>Eliminate the nonconformity</li>
+                            <li>Prevent original intended use</li>
+                            <li>Authorize use under concession</li>
+                            <li>Notify suppliers if applicable</li>
+                        </ul>
+                        <div class="process-box" style="background: #28a745; color: white; margin-top: 15px;">
+                            Segregate → Evaluate → Decide → Document
+                        </div>
+                    </div>
+                    <div class="column">
+                        <h3>After Delivery</h3>
+                        <ul>
+                            <li>Assess effects and potential effects</li>
+                            <li>Take appropriate action</li>
+                            <li>Issue advisory notices if required</li>
+                            <li>Implement field corrective actions</li>
+                            <li>Maintain records of all actions</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="highlight-box" style="margin-top: 30px;">
+                    <p><strong>Remember:</strong> Always report suspected nonconforming products immediately. Early identification prevents potential customer impact and regulatory issues.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 20: Quiz 5 -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2 class="slide-title">Knowledge Check 5</h2>
+                <p class="slide-subtitle">Supplier and Nonconforming Product</p>
+            </div>
+            <div class="quiz-container">
+                <div class="quiz-question">What should you do if you discover a product that doesn't meet requirements?</div>
+                <div class="quiz-options">
+                    <div class="quiz-option" data-answer="incorrect">Try to fix it quickly without documenting</div>
+                    <div class="quiz-option" data-answer="incorrect">Ignore it if it's a minor issue</div>
+                    <div class="quiz-option" data-answer="correct">Identify, segregate, evaluate, and document the nonconformity</div>
+                    <div class="quiz-option" data-answer="incorrect">Send it to the customer with a note</div>
+                </div>
+                <button class="btn" onclick="checkQuiz(this, 'All nonconforming products must be properly controlled through identification, segregation, evaluation, and documentation to prevent unintended use or delivery.')">Check Answer</button>
+                <div class="quiz-feedback"></div>
+            </div>
+        </div>
+
+        <!-- Slide 21: Management Review -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2 class="slide-title">Management Review</h2>
+                <p class="slide-subtitle">Top Management Assessment of QMS</p>
+            </div>
+            <div class="content">
+                <div class="highlight-box">
+                    <h3>Purpose</h3>
+                    <p>Systematic review by top management to ensure QMS suitability, adequacy, and effectiveness, and to identify improvement opportunities.</p>
+                </div>
+                <div class="two-column">
+                    <div class="column">
+                        <h3>Review Inputs</h3>
+                        <ul>
+                            <li>Regulatory updates</li>
+                            <li>Quality policy and objectives review</li>
+                            <li>Customer complaints and feedback</li>
+                            <li>Risk management activities</li>
+                            <li>Process performance data</li>
+                            <li>Audit results and CAPA status</li>
+                            <li>Product quality metrics</li>
+                        </ul>
+                    </div>
+                    <div class="column">
+                        <h3>Review Outputs</h3>
+                        <ul>
+                            <li>QMS improvement actions</li>
+                            <li>Product improvement decisions</li>
+                            <li>Resource allocation decisions</li>
+                            <li>Regulatory requirement updates</li>
+                            <li>Quality objective modifications</li>
+                        </ul>
+                        <div class="highlight-box">
+                            <p><strong>Frequency:</strong> Planned intervals with documented results</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 22: Continual Improvement -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2 class="slide-title">Continual Improvement</h2>
+                <p class="slide-subtitle">Philosophy of Excellence</p>
+            </div>
+            <div class="content">
+                <div class="highlight-box">
+                    <h3>Our Commitment</h3>
+                    <p>CCSI deploys the philosophy of continual improvement throughout the organization. Employees are encouraged to offer ideas for improving products, processes, systems, productivity, and working environment.</p>
+                </div>
+                <div style="text-align: center; margin: 30px 0;">
+                    <div style="display: flex; justify-content: center; align-items: center; gap: 30px; flex-wrap: wrap;">
+                        <div style="width: 150px; height: 150px; border-radius: 50%; background: #667eea; color: white; display: flex; align-items: center; justify-content: center; font-weight: bold;">Quality<br>Policy</div>
+                        <div style="width: 150px; height: 150px; border-radius: 50%; background: #28a745; color: white; display: flex; align-items: center; justify-content: center; font-weight: bold;">Audit<br>Results</div>
+                        <div style="width: 150px; height: 150px; border-radius: 50%; background: #fd7e14; color: white; display: flex; align-items: center; justify-content: center; font-weight: bold;">Data<br>Analysis</div>
+                    </div>
+                    <div style="margin: 30px 0; font-size: 2em; color: #667eea;">↓</div>
+                    <div style="width: 200px; height: 100px; background: #6f42c1; color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; border-radius: 10px; margin: 0 auto;">CONTINUAL<br>IMPROVEMENT</div>
+                </div>
+                <div class="two-column">
+                    <div class="column">
+                        <h3>Improvement Sources</h3>
+                        <ul>
+                            <li>Employee suggestions</li>
+                            <li>Customer feedback</li>
+                            <li>Process data analysis</li>
+                            <li>Regulatory updates</li>
+                            <li>Technology advances</li>
+                        </ul>
+                    </div>
+                    <div class="column">
+                        <h3>Your Role</h3>
+                        <ul>
+                            <li>Identify improvement opportunities</li>
+                            <li>Participate in improvement initiatives</li>
+                            <li>Share ideas with supervisors</li>
+                            <li>Support change implementation</li>
+                            <li>Monitor effectiveness</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 23: Final Quiz -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2 class="slide-title">Final Assessment</h2>
+                <p class="slide-subtitle">Test Your QMS Knowledge</p>
+            </div>
+            <div class="quiz-container">
+                <div class="quiz-question">Which of the following best describes CCSI's quality policy?</div>
+                <div class="quiz-options">
+                    <div class="quiz-option" data-answer="incorrect">Focus only on meeting FDA requirements</div>
+                    <div class="quiz-option" data-answer="correct">Meet customer needs by operating within regulatory requirements and deliver quality products through a Total Product Life Cycle approach including proactive cybersecurity</div>
+                    <div class="quiz-option" data-answer="incorrect">Minimize costs while maintaining basic quality standards</div>
+                    <div class="quiz-option" data-answer="incorrect">Comply with ISO standards only</div>
+                </div>
+                <button class="btn" onclick="checkQuiz(this, 'Our quality policy emphasizes meeting customer needs through regulatory compliance and a comprehensive TPLC approach that includes cybersecurity considerations.')">Check Answer</button>
+                <div class="quiz-feedback"></div>
+            </div>
+        </div>
+
+        <!-- Slide 24: Key Takeaways -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2 class="slide-title">Key Takeaways</h2>
+                <p class="slide-subtitle">What You Should Remember</p>
+            </div>
+            <div class="content">
+                <div class="two-column">
+                    <div class="column">
+                        <h3>QMS Fundamentals</h3>
+                        <ul>
+                            <li>ISO 13485 provides our framework</li>
+                            <li>Risk-based approach throughout</li>
+                            <li>Process-based management</li>
+                            <li>Customer focus is central</li>
+                            <li>Continual improvement mindset</li>
+                        </ul>
+                    </div>
+                    <div class="column">
+                        <h3>Your Responsibilities</h3>
+                        <ul>
+                            <li>Follow established procedures</li>
+                            <li>Report nonconformities</li>
+                            <li>Participate in training</li>
+                            <li>Support audits and reviews</li>
+                            <li>Contribute to improvement</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="highlight-box" style="margin-top: 30px;">
+                    <h3>Remember</h3>
+                    <p><strong>Quality is everyone's responsibility.</strong> Whether you work directly with customers or support internal processes, you play a vital role in ensuring CCSI delivers safe and effective medical device software to healthcare providers caring for mothers and infants.</p>
+                </div>
+                <div style="text-align: center; margin-top: 40px;">
+                    <div style="background: #28a745; color: white; padding: 20px; border-radius: 10px; display: inline-block;">
+                        <h3>Questions?</h3>
+                        <p>Contact your supervisor or the Quality Assurance department</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 25: Resources -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2 class="slide-title">Additional Resources</h2>
+                <p class="slide-subtitle">Where to Find More Information</p>
+            </div>
+            <div class="content">
+                <div class="two-column">
+                    <div class="column">
+                        <h3>Internal Resources</h3>
+                        <ul>
+                            <li><strong>iPassport QMS:</strong> https://obix.ipassportqms.com</li>
+                            <li><strong>Quality Manual:</strong> QA-00 (this document)</li>
+                            <li><strong>OBIX-CCSI Home SharePoint:</strong> Corporate quality objectives and policy</li>
+                            <li><strong>Your Department Manager:</strong> Role-specific procedures</li>
+                            <li><strong>Quality Assurance Department:</strong> QMS questions and support</li>
+                        </ul>
+                    </div>
+                    <div class="column">
+                        <h3>Key Standards & Regulations</h3>
+                        <ul>
+                            <li><strong>ISO 13485:2016:</strong> Medical device QMS requirements</li>
+                            <li><strong>21 CFR Part 820:</strong> FDA Quality System Regulation</li>
+                            <li><strong>21 CFR Part 803:</strong> Medical Device Reporting</li>
+                            <li><strong>ISO 14971:2019:</strong> Risk management for medical devices</li>
+                            <li><strong>IEC 62304:</strong> Medical device software lifecycle</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="highlight-box" style="margin-top: 30px;">
+                    <h3>Training Completion</h3>
+                    <p>This training session will be documented in your training record. Your supervisor will follow up on any additional role-specific training requirements. Annual refresher training is required to maintain QMS awareness.</p>
+                </div>
+                <div style="text-align: center; margin-top: 40px; font-size: 1.2em; color: #667eea;">
+                    <strong>Thank you for your commitment to quality!</strong>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide-counter">
+        <span id="currentSlide">1</span> / <span id="totalSlides">25</span>
+    </div>
+
+    <div class="controls">
+        <button class="btn" id="prevBtn" onclick="changeSlide(-1)">Previous</button>
+        <button class="btn" id="nextBtn" onclick="changeSlide(1)">Next</button>
+    </div>
+
+    <script>
+        let currentSlideIndex = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        
+        document.getElementById('totalSlides').textContent = totalSlides;
+
+        function updateSlideCounter() {
+            document.getElementById('currentSlide').textContent = currentSlideIndex + 1;
+        }
+
+        function showSlide(index) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            slides[index].classList.add('active');
+            
+            document.getElementById('prevBtn').disabled = index === 0;
+            document.getElementById('nextBtn').disabled = index === totalSlides - 1;
+            
+            updateSlideCounter();
+        }
+
+        function changeSlide(direction) {
+            const newIndex = currentSlideIndex + direction;
+            if (newIndex >= 0 && newIndex < totalSlides) {
+                currentSlideIndex = newIndex;
+                showSlide(currentSlideIndex);
+            }
+        }
+
+        function checkQuiz(button, explanation) {
+            const quizContainer = button.closest('.quiz-container');
+            const options = quizContainer.querySelectorAll('.quiz-option');
+            const feedback = quizContainer.querySelector('.quiz-feedback');
+            
+            let selectedOption = null;
+            let isCorrect = false;
+            
+            options.forEach(option => {
+                if (option.classList.contains('selected')) {
+                    selectedOption = option;
+                    if (option.dataset.answer === 'correct') {
+                        isCorrect = true;
+                        option.classList.add('correct');
+                    } else {
+                        option.classList.add('incorrect');
+                    }
+                }
+                if (option.dataset.answer === 'correct' && !option.classList.contains('selected')) {
+                    option.classList.add('correct');
+                }
+                option.style.pointerEvents = 'none';
+            });
+            
+            feedback.style.display = 'block';
+            feedback.className = `quiz-feedback ${isCorrect ? 'correct' : 'incorrect'}`;
+            feedback.innerHTML = `
+                <strong>${isCorrect ? 'Correct!' : 'Incorrect.'}</strong><br>
+                ${explanation}
+            `;
+            
+            button.disabled = true;
+            button.textContent = 'Answer Checked';
+        }
+
+        // Add click handlers for quiz options
+        document.addEventListener('click', function(e) {
+            if (e.target.classList.contains('quiz-option') && e.target.style.pointerEvents !== 'none') {
+                const options = e.target.parentNode.querySelectorAll('.quiz-option');
+                options.forEach(opt => opt.classList.remove('selected'));
+                e.target.classList.add('selected');
+            }
+        });
+
+        // Keyboard navigation
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                e.preventDefault();
+                changeSlide(1);
+            } else if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                changeSlide(-1);
+            }
+        });
+
+        // Initialize
+        showSlide(0);
+    </script>
+</body>
+</html>
